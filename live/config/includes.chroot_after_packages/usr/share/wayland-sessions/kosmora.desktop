@@ -1,0 +1,6 @@
+[Desktop Entry]
+Name=Kosmora Shell
+Comment=L'interfaccia centrica di Kosmora
+Exec=/usr/local/bin/kosmora-shell-session
+Type=Application
+DesktopNames=Kosmora

@@ -1,0 +1,22 @@
+#!/bin/sh
+# Configurazione di live-build per Kosmora (Debian 13 "trixie", amd64).
+set -e
+
+# Parametri del kernel per la sessione live (tenerli allineati con bootloader/grub.cfg)
+BOOTAPPEND="boot=live components quiet splash locales=it_IT.UTF-8 keyboard-layouts=it timezone=Europe/Rome username=kosmora hostname=kosmora"
+
+lb config noauto \
+	--distribution trixie \
+	--architectures amd64 \
+	--archive-areas "main contrib non-free non-free-firmware" \
+	--binary-images iso-hybrid \
+	--bootloaders "grub-pc grub-efi" \
+	--debian-installer none \
+	--firmware-binary true \
+	--firmware-chroot true \
+	--apt-recommends true \
+	--iso-application "Kosmora" \
+	--iso-publisher "Kosmora Project" \
+	--iso-volume "KOSMORA" \
+	--bootappend-live "${BOOTAPPEND}" \
+	"${@}"

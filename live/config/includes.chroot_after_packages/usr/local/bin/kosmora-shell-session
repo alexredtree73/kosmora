@@ -1,0 +1,14 @@
+#!/bin/bash
+# Sessione Kosmora: il compositor Wayland "cage" mostra solo la Kosmora Shell, a schermo intero.
+# Se la shell si chiude in modo anomalo, si riavvia; "Esci" (uscita pulita) termina la sessione.
+export XDG_CURRENT_DESKTOP=Kosmora
+export XDG_SESSION_DESKTOP=kosmora
+export GDK_BACKEND=wayland
+export QT_QPA_PLATFORM=wayland
+export MOZ_ENABLE_WAYLAND=1
+
+exec cage -d -s -- bash -c '
+	until /usr/local/bin/kosmora-shell; do
+		echo "Kosmora Shell terminata in modo anomalo, riavvio..." >&2
+		sleep 1
+	done'

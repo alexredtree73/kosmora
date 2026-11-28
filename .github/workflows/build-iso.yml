@@ -1,0 +1,58 @@
+name: Build Kosmora
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Test dell'assistente e delle API della shell
+        working-directory: assistant
+        run: |
+          pip install pytest numpy
+          python -m pytest -q
+      - name: Controllo sintassi dell'interfaccia (shell e app)
+        run: |
+          for f in $(find ui -name '*.js'); do node --check "$f"; done
+          for f in $(find ui -name '*.json'); do python -m json.tool "$f" > /dev/null; done
+
+  iso:
+    needs: test
+    # La ISO si costruisce solo su tag o su richiesta manuale (ci vuole tempo)
+    if: startsWith(github.ref, 'refs/tags/') || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Libera spazio su disco
+        run: |
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL
+          df -h /
+
+      - name: Build ISO
+        run: ./build.sh
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: kosmora-iso
+          path: out/*.iso*
+          retention-days: 7
+
+      - name: Pubblica release
+        if: startsWith(github.ref, 'refs/tags/')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: out/*.iso*

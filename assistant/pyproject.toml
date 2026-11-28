@@ -1,0 +1,33 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "kosmora-assistant"
+version = "0.4.0"
+description = "Assistente vocale e Kosmora Shell di Kosmora, basati su Claude"
+requires-python = ">=3.11"
+license = "GPL-3.0-or-later"
+dependencies = [
+    "anthropic>=0.70",
+    "numpy>=1.26",
+    "sounddevice>=0.4.6",
+    "vosk>=0.3.45",            # parola di attivazione ("ehi Kosmora"), offline
+    "faster-whisper>=1.1",     # trascrizione del comando, offline
+    "piper-tts>=1.3,<2",       # voce sintetica italiana, offline
+    "openai>=1.50",            # adattatore per i provider compatibili (ChatGPT, DeepSeek, Gemini, Ollama)
+]
+
+[project.scripts]
+kosmora-assistant = "kosmora_assistant.main:main"
+kosmora-listen = "kosmora_assistant.ipc:listen_cli"
+kosmora-firstboot = "kosmora_assistant.firstboot:main"
+kosmora-download-models = "kosmora_assistant.models:main"
+kosmora-shell = "kosmora_shell.host:main"   # richiede python3-gi, GTK 4 e WebKitGTK 6 (pacchetti di sistema)
+
+[tool.setuptools]
+packages = ["kosmora_assistant", "kosmora_assistant.agents", "kosmora_shell"]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]

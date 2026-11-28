@@ -1,0 +1,24 @@
+#!/bin/bash
+# Avviato a ogni login grafico (vedi /etc/xdg/autostart/kosmora-session.desktop).
+#  - Se si è scelto "Installa" nel menu di avvio, apre l'installer.
+#  - Al primo accesso apre la configurazione guidata dell'assistente.
+#  - Poi avvia l'assistente vocale come servizio utente.
+
+CFG="${XDG_CONFIG_HOME:-$HOME/.config}/kosmora/config.toml"
+
+if grep -qw "kosmora.install" /proc/cmdline; then
+	if command -v install-debian >/dev/null 2>&1; then
+		install-debian &
+	else
+		pkexec calamares &
+	fi
+	exit 0
+fi
+
+if [ ! -f "$CFG" ]; then
+	# L'utente può annullare: la configurazione si riapre dal menu "Configura Kosmora".
+	/usr/local/bin/kosmora-firstboot || exit 0
+fi
+
+systemctl --user import-environment DISPLAY XAUTHORITY WAYLAND_DISPLAY DBUS_SESSION_BUS_ADDRESS 2>/dev/null
+systemctl --user restart kosmora-assistant.service

@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=Kosmora
+Comment=Avvia l'assistente vocale Kosmora
+Exec=/usr/local/bin/kosmora-session
+X-GNOME-Autostart-enabled=true
+NoDisplay=true

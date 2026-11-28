@@ -1,0 +1,27 @@
+#!/bin/sh
+# Eseguito dentro il chroot durante la build della ISO.
+set -e
+
+echo "[kosmora] Lingua italiana"
+sed -i 's/^# *\(it_IT.UTF-8 UTF-8\)/\1/' /etc/locale.gen
+locale-gen
+update-locale LANG=it_IT.UTF-8
+
+echo "[kosmora] Installo l'assistente vocale in /opt/kosmora/venv"
+# --system-site-packages: la shell usa PyGObject (GTK 4, WebKit) dei pacchetti Debian
+python3 -m venv --system-site-packages /opt/kosmora/venv
+/opt/kosmora/venv/bin/pip install --no-cache-dir --upgrade pip wheel
+/opt/kosmora/venv/bin/pip install --no-cache-dir /opt/kosmora/src
+
+for cmd in kosmora-assistant kosmora-listen kosmora-firstboot kosmora-download-models kosmora-shell; do
+	ln -sf "/opt/kosmora/venv/bin/${cmd}" "/usr/local/bin/${cmd}"
+done
+
+chmod 0755 /usr/local/bin/kosmora-session /usr/local/bin/kosmora-shell-session
+
+echo "[kosmora] Splash di avvio"
+plymouth-set-default-theme spinner || true
+
+# Pulizia per ridurre la dimensione della ISO
+rm -rf /opt/kosmora/src/build /root/.cache/pip
+apt-get clean

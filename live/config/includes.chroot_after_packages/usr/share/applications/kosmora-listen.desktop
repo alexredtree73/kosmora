@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=Parla con Kosmora
+Comment=Fai ascoltare l'assistente vocale (scorciatoia: Super+Spazio)
+Exec=/usr/local/bin/kosmora-listen
+Icon=audio-input-microphone
+Categories=Utility;

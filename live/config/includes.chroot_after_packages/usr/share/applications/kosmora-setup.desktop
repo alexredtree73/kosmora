@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=Configura Kosmora
+Comment=Chiave API, voce e modelli dell'assistente vocale
+Exec=sh -c "/usr/local/bin/kosmora-firstboot && /usr/local/bin/kosmora-session"
+Icon=audio-input-microphone
+Categories=Settings;

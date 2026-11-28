@@ -1,0 +1,10 @@
+[Unit]
+Description=Kosmora - assistente vocale
+After=pipewire.service pipewire-pulse.service wireplumber.service
+ConditionPathExists=%h/.config/kosmora/config.toml
+
+[Service]
+ExecStart=/opt/kosmora/venv/bin/kosmora-assistant
+EnvironmentFile=-%h/.config/kosmora/secrets.env
+Restart=on-failure
+RestartSec=5
