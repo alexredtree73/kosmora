@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<title>Orizzonte</title>
+<link rel="stylesheet" href="../../sdk/kosmora-app.css">
+<style>
+  .toolbar { gap: 4px; }
+  #addr-form { flex: 1; position: relative; }
+  #addr { width: 100%; height: 36px; border-radius: 18px; padding: 0 16px; font-size: 14px; }
+  #progress { position: absolute; left: 14px; right: 14px; bottom: 1px; height: 2px; border-radius: 1px; background: var(--accent); transform-origin: left; transform: scaleX(0); transition: transform .25s, opacity .4s; opacity: 0; box-shadow: 0 0 8px var(--accent); }
+  #viewport { flex: 1; position: relative; min-height: 0; overflow: auto; }
+  .start { min-height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 26px; padding: 40px 20px; }
+  .glyph { width: 86px; height: 86px; color: var(--accent); filter: drop-shadow(0 0 22px var(--accent-soft)); }
+  .start h1 { margin: 0; font-weight: 300; font-size: 26px; letter-spacing: .3em; text-transform: uppercase; }
+  #search-form { width: min(560px, 90%); }
+  #q { width: 100%; height: 50px; border-radius: 25px; padding: 0 22px; font-size: 16px; }
+  .quick { display: grid; grid-template-columns: repeat(4, 110px); gap: 12px; }
+  .quick button { height: 84px; border-radius: 16px; border: 1px solid var(--line); background: var(--panel); cursor: pointer; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; font-size: 12px; color: var(--dim); }
+  .quick button:hover { border-color: var(--accent-line); color: var(--text); }
+  .quick b { font-size: 20px; color: var(--accent); font-weight: 300; }
+  .demo-note { max-width: 460px; text-align: center; color: var(--dim); line-height: 1.6; }
+  .demo-note code { font-family: var(--mono); color: var(--accent); word-break: break-all; }
+</style>
+</head>
+<body>
+  <div class="toolbar">
+    <button class="ibtn" id="back" title="Indietro" disabled></button>
+    <button class="ibtn" id="fwd" title="Avanti" disabled></button>
+    <button class="ibtn" id="reload" title="Ricarica"></button>
+    <form id="addr-form" autocomplete="off"><input id="addr" placeholder="Cerca o scrivi un indirizzo"><div id="progress"></div></form>
+    <button class="ibtn" id="home" title="Pagina iniziale"></button>
+  </div>
+  <div id="viewport"></div>
+  <script src="../../sdk/icons.js"></script>
+  <script src="../../sdk/kosmora-sdk.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

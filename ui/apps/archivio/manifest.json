@@ -1,0 +1,9 @@
+{
+  "id": "archivio",
+  "name": "Archivio",
+  "description": "I tuoi file e cartelle",
+  "icon": "archivio",
+  "version": "0.2.0",
+  "keywords": ["file", "cartelle", "documenti", "esplora risorse", "gestore file"],
+  "permissions": ["fs"]
+}

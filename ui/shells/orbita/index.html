@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kosmora · Orbita</title>
+  <link rel="stylesheet" href="shell.css">
+</head>
+<body data-mode="orbit">
+  <canvas id="space" aria-hidden="true"></canvas>
+
+  <header id="hud">
+    <div id="clock"><div id="clock-time">--:--</div><div id="clock-date"></div></div>
+    <button id="install-chip" class="chip" hidden></button>
+    <div id="status">
+      <button class="chip queue" id="st-queue" title="Azioni degli agenti da approvare" hidden></button>
+      <span class="chip" id="st-assistant" title="Stato di Kosmora"></span>
+      <span class="chip" id="st-net" title="Rete"></span>
+      <button class="chip" id="st-vol" title="Volume"></button>
+      <span class="chip" id="st-bat" title="Batteria" hidden></span>
+      <button class="chip icon-only" id="st-power" title="Spegni o riavvia"></button>
+    </div>
+  </header>
+
+  <div id="windows"></div>
+  <div id="labels"></div>
+  <nav id="corona" aria-label="Applicazioni"></nav>
+
+  <div id="core-wrap" title="Parla con Kosmora">
+    <canvas id="core"></canvas>
+    <div id="core-name">KOSMORA</div>
+  </div>
+
+  <div id="caption" aria-live="polite">
+    <div id="caption-user"></div>
+    <div id="caption-kosmora"></div>
+  </div>
+
+  <form id="command" autocomplete="off">
+    <span class="cmd-icon"></span>
+    <input id="command-input" placeholder="Chiedi a Kosmora o apri un'app…" aria-label="Comando">
+    <kbd>Ctrl Spazio</kbd>
+  </form>
+
+  <aside id="constellations" aria-label="Costellazioni"></aside>
+  <div id="toasts"></div>
+  <div id="drop-hint">Rilascia qui per affiancare</div>
+  <div id="modal" hidden></div>
+
+  <section id="onboarding" hidden>
+    <div class="ob-core"><canvas id="ob-core"></canvas></div>
+    <div class="ob-panel" id="ob-panel"></div>
+  </section>
+
+  <script src="../../sdk/icons.js"></script>
+  <script src="../../sdk/shell-bridge.js"></script>
+  <script src="../../sdk/kosmora-core.js"></script>
+  <script src="../../sdk/app-host.js"></script>
+  <script src="shell.js"></script>
+</body>
+</html>

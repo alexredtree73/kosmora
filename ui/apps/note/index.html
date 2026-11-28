@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<title>Note</title>
+<link rel="stylesheet" href="../../sdk/kosmora-app.css">
+<style>
+  .side { width: 260px; display: flex; flex-direction: column; padding: 12px 10px; }
+  .side-top { display: flex; gap: 6px; margin-bottom: 10px; }
+  .side-top input { flex: 1; min-width: 0; }
+  #list { flex: 1; overflow: auto; }
+  .note-item { width: 100%; text-align: left; border: 0; background: none; padding: 10px 12px; border-radius: 12px; cursor: pointer; display: block; margin-bottom: 2px; }
+  .note-item:hover { background: rgba(255,255,255,.035); }
+  .note-item.sel { background: var(--accent-soft); }
+  .note-item b { display: block; font-size: 14px; font-weight: 600; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .note-item span { display: block; font-size: 12px; color: var(--dim); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-top: 2px; }
+  .note-item i { font-style: normal; font-size: 10px; font-family: var(--mono); color: var(--faint); letter-spacing: .1em; }
+  .editor { flex: 1; display: flex; flex-direction: column; min-width: 0; padding: 22px 34px 16px; }
+  #title { background: none; border: 0; box-shadow: none; padding: 0; height: auto; font-size: 26px; font-weight: 300; letter-spacing: .01em; margin-bottom: 10px; }
+  #title:focus { box-shadow: none; }
+  #text { flex: 1; resize: none; background: none; border: 0; box-shadow: none; padding: 0; font: 16px/1.7 var(--font); color: #e6efff; }
+  #text:focus { box-shadow: none; }
+  .foot { display: flex; align-items: center; gap: 8px; padding-top: 10px; border-top: 1px solid var(--line); }
+  #saved { font: 11px var(--mono); color: var(--faint); letter-spacing: .08em; }
+</style>
+</head>
+<body>
+  <div class="split">
+    <nav class="side">
+      <div class="side-top">
+        <input id="search" type="search" placeholder="Cerca nelle note…">
+        <button class="ibtn" id="new" title="Nuova nota"></button>
+      </div>
+      <div id="list"></div>
+    </nav>
+    <main class="editor" id="editor">
+      <input id="title" placeholder="Titolo">
+      <textarea id="text" placeholder="Scrivi qui…" spellcheck="true"></textarea>
+      <div class="foot">
+        <span id="saved"></span>
+        <div style="flex:1"></div>
+        <button class="btn" id="ask" title="Kosmora legge la nota e risponde a voce">Chiedi a Kosmora di riassumere</button>
+        <button class="ibtn" id="del" title="Elimina nota"></button>
+      </div>
+    </main>
+  </div>
+  <script src="../../sdk/icons.js"></script>
+  <script src="../../sdk/kosmora-sdk.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

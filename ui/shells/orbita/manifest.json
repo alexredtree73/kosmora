@@ -1,0 +1,10 @@
+{
+  "id": "orbita",
+  "name": "Orbita",
+  "author": "Kosmora",
+  "version": "0.4.0",
+  "description": "La shell predefinita: il nucleo pulsante al centro, le app in orbita, le costellazioni.",
+  "contract": 1,
+  "provides": ["presence", "input", "queue"],
+  "license": "GPL-3.0-or-later"
+}

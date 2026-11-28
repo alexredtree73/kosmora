@@ -1,0 +1,10 @@
+{
+  "id": "terminale",
+  "name": "Terminale",
+  "author": "Kosmora",
+  "version": "0.4.0",
+  "description": "Una shell testuale, da tastiera: Kosmora vive nella riga di stato, le app sono schede. Dimostra che il contratto lascia libera la forma.",
+  "contract": 1,
+  "provides": ["presence", "input", "queue"],
+  "license": "MIT"
+}

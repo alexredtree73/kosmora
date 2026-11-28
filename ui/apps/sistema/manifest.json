@@ -1,0 +1,9 @@
+{
+  "id": "sistema",
+  "name": "Sistema",
+  "description": "Impostazioni di Kosmora e del computer",
+  "icon": "sistema",
+  "version": "0.2.0",
+  "keywords": ["impostazioni", "settings", "configurazione", "preferenze", "volume", "aspetto", "informazioni"],
+  "permissions": ["system"]
+}

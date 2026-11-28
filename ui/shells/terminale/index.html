@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kosmora · Terminale</title>
+  <link rel="stylesheet" href="terminale.css">
+</head>
+<body>
+  <header id="bar">
+    <button id="presence" title="Kosmora (Ctrl+Spazio per parlare)"><span id="dot">●</span> KOSMORA <span id="state">a riposo</span></button>
+    <nav id="tabs"></nav>
+    <button id="queue" hidden></button>
+    <span id="clock"></span>
+  </header>
+  <main id="panes">
+    <section id="console" class="pane active" aria-live="polite"></section>
+  </main>
+  <form id="prompt" autocomplete="off">
+    <label for="cmd">kosmora ›</label>
+    <input id="cmd" spellcheck="false" placeholder="scrivi a Kosmora, oppure: apri posta · :aiuto">
+  </form>
+  <script src="../../sdk/icons.js"></script>
+  <script src="../../sdk/shell-bridge.js"></script>
+  <script src="../../sdk/kosmora-core.js"></script>
+  <script src="../../sdk/app-host.js"></script>
+  <script src="terminale.js"></script>
+</body>
+</html>

@@ -1,0 +1,9 @@
+{
+  "id": "orizzonte",
+  "name": "Orizzonte",
+  "description": "Il browser web di Kosmora (motore WebKit)",
+  "icon": "orizzonte",
+  "version": "0.2.0",
+  "keywords": ["browser", "internet", "web", "siti", "naviga", "navigare"],
+  "permissions": ["browser"]
+}

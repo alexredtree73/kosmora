@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<title>Archivio</title>
+<link rel="stylesheet" href="../../sdk/kosmora-app.css">
+<style>
+  .crumbs { display: flex; align-items: center; gap: 2px; min-width: 0; overflow: hidden; }
+  .crumb { border: 0; background: none; color: var(--dim); cursor: pointer; padding: 4px 6px; border-radius: 6px; font-size: 13px; white-space: nowrap; }
+  .crumb:hover { color: #fff; background: rgba(255,255,255,.05); }
+  .crumb:last-child { color: var(--text); }
+  .sep { color: var(--faint); }
+  #filter { width: 180px; }
+  table { width: 100%; border-collapse: collapse; }
+  th { position: sticky; top: 0; background: rgba(6, 12, 24, .92); text-align: left; font: 10px var(--mono); letter-spacing: .2em; text-transform: uppercase; color: var(--faint); padding: 10px 14px; font-weight: 400; }
+  td { padding: 7px 14px; border-top: 1px solid rgba(150,200,255,.05); font-size: 13px; white-space: nowrap; }
+  td.name { display: flex; align-items: center; gap: 10px; }
+  td.name .ic { width: 20px; height: 20px; color: var(--dim); flex: none; }
+  tr.dir td.name .ic { color: var(--accent); }
+  td.meta { color: var(--dim); font-family: var(--mono); font-size: 12px; }
+  tbody tr { cursor: default; }
+  tbody tr:hover { background: rgba(255,255,255,.025); }
+  tbody tr.sel { background: var(--accent-soft); }
+  .preview { width: 340px; flex: none; border-left: 1px solid var(--line); display: flex; flex-direction: column; min-height: 0; }
+  .preview[hidden] { display: none; }
+  .pv-head { padding: 14px 16px 8px; }
+  .pv-head h2 { margin: 0; font-size: 15px; word-break: break-word; }
+  .pv-body { flex: 1; min-height: 0; padding: 0 16px 12px; display: flex; flex-direction: column; }
+  .pv-body textarea { flex: 1; resize: none; padding: 12px; height: auto; font: 13px/1.55 var(--mono); }
+  .pv-body img { max-width: 100%; border-radius: 10px; border: 1px solid var(--line); }
+  .pv-actions { display: flex; gap: 8px; padding: 0 16px 16px; flex-wrap: wrap; }
+  .bar { display: none; align-items: center; gap: 10px; padding: 8px 14px; border-top: 1px solid var(--line); background: rgba(255,110,140,.06); font-size: 13px; }
+  .bar.show { display: flex; }
+</style>
+</head>
+<body>
+  <div class="toolbar">
+    <button class="ibtn" id="up" title="Cartella superiore"></button>
+    <div class="crumbs" id="crumbs"></div>
+    <div class="grow"></div>
+    <input id="filter" type="search" placeholder="Filtra…">
+    <button class="ibtn" id="new-folder" title="Nuova cartella"></button>
+    <button class="ibtn" id="new-file" title="Nuovo file di testo"></button>
+  </div>
+  <div class="split">
+    <nav class="side" id="places"></nav>
+    <div class="main" id="main"></div>
+    <aside class="preview" id="preview" hidden></aside>
+  </div>
+  <div class="bar" id="confirm-bar"><span id="confirm-text"></span><div style="flex:1"></div><button class="btn" id="confirm-no">Annulla</button><button class="btn danger" id="confirm-yes">Sposta nel cestino</button></div>
+  <script src="../../sdk/icons.js"></script>
+  <script src="../../sdk/kosmora-sdk.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,9 @@
+{
+  "id": "note",
+  "name": "Note",
+  "description": "Appunti veloci, salvati in ~/Note",
+  "icon": "note",
+  "version": "0.2.0",
+  "keywords": ["appunti", "nota", "promemoria", "scrivere", "blocco note"],
+  "permissions": ["fs", "assistant"]
+}

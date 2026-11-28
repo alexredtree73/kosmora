@@ -1,0 +1,33 @@
+/* Strato di sistema: stile FISSO, uguale con ogni shell e ogni tema.
+   L'utente impara a riconoscerlo: solo qui si dicono i "sì" importanti. */
+#kosmora-system { position: fixed; inset: 0; z-index: 2147483000; font-family: "Noto Sans", system-ui, sans-serif; }
+#kosmora-system[hidden] { display: none; }
+.sys-backdrop { position: absolute; inset: 0; display: grid; place-items: center; background: rgba(0, 0, 0, .62); backdrop-filter: blur(8px); }
+.sys-dialog {
+  width: min(520px, 92vw); max-height: 86vh; overflow: auto; border-radius: 18px; padding: 0 0 20px;
+  background: #f4f6fa; color: #10151f; box-shadow: 0 30px 90px rgba(0, 0, 0, .6), 0 0 0 1px rgba(255, 255, 255, .15);
+  animation: sys-in .22s cubic-bezier(.2, .8, .2, 1);
+}
+@keyframes sys-in { from { opacity: 0; transform: translateY(12px) scale(.98); } }
+.sys-head {
+  display: flex; align-items: center; gap: 8px; padding: 12px 20px; border-bottom: 1px solid #dde2ea; background: #e8ecf3;
+  font: 600 11px/1 "Noto Sans Mono", ui-monospace, monospace; letter-spacing: .18em; color: #3d4a5f; border-radius: 18px 18px 0 0;
+}
+.sys-head svg { width: 16px; height: 16px; }
+.sys-dialog h2 { margin: 18px 20px 6px; font-size: 19px; font-weight: 600; }
+.sys-dialog p { margin: 0 20px 12px; font-size: 14px; line-height: 1.5; color: #333d4d; }
+.sys-fields { margin: 0 20px 12px; display: grid; grid-template-columns: max-content 1fr; gap: 6px 14px; font-size: 13px; }
+.sys-fields dt { color: #5b6678; }
+.sys-fields dd { margin: 0; font-weight: 600; word-break: break-word; }
+.sys-dialog pre {
+  margin: 0 20px 12px; padding: 12px 14px; border-radius: 10px; background: #fff; border: 1px solid #dde2ea;
+  font: 13px/1.5 "Noto Sans Mono", ui-monospace, monospace; white-space: pre-wrap; word-break: break-word; max-height: 30vh; overflow: auto; user-select: text;
+}
+.sys-why { margin: 4px 20px 16px; font-size: 12px; color: #5b6678; display: flex; gap: 8px; align-items: flex-start; }
+.sys-why svg { width: 16px; height: 16px; flex: none; margin-top: 1px; }
+.sys-row { display: flex; justify-content: flex-end; gap: 10px; padding: 0 20px; }
+.sys-row button { height: 42px; padding: 0 20px; border-radius: 21px; font: 600 14px "Noto Sans", system-ui, sans-serif; cursor: pointer; border: 1px solid #c7cfdb; background: #fff; color: #10151f; }
+.sys-row button.yes { background: #10151f; color: #fff; border-color: #10151f; }
+.sys-row button.yes.danger { background: #b4233d; border-color: #b4233d; }
+.sys-row button:focus-visible { outline: 3px solid #2f6fed; outline-offset: 2px; }
+.sys-timer { font-size: 12px; color: #5b6678; margin-right: auto; align-self: center; }

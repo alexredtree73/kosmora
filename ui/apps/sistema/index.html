@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<title>Sistema</title>
+<link rel="stylesheet" href="../../sdk/kosmora-app.css">
+<style>
+  .main { padding: 24px 30px; }
+  .main h2 { margin: 0 0 4px; font-weight: 300; font-size: 24px; }
+  .main > .hint { margin-bottom: 20px; }
+  .line { display: flex; align-items: center; gap: 14px; padding: 10px 0; border-top: 1px solid var(--line); }
+  .line:first-of-type { border-top: 0; }
+  .line .lbl { flex: 1; }
+  .line .lbl b { display: block; font-weight: 500; }
+  .line .lbl span { font-size: 12px; color: var(--dim); }
+  .line select, .line input[type="text"], .line input[type="password"] { width: 260px; }
+  .line input[type="range"] { width: 220px; }
+  .val { font: 12px var(--mono); color: var(--accent); width: 48px; text-align: right; }
+  .swatches { display: flex; gap: 8px; }
+  .sw { width: 28px; height: 28px; border-radius: 50%; border: 2px solid transparent; cursor: pointer; }
+  .sw.sel { border-color: #fff; }
+  .pgrid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+  .pgrid .btn { height: 60px; border-radius: 14px; }
+  .dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: #586b8a; margin-right: 6px; }
+  .dot.on { background: var(--accent); box-shadow: 0 0 8px var(--accent); }
+</style>
+</head>
+<body>
+  <div class="split">
+    <nav class="side" id="nav"></nav>
+    <main class="main" id="main"></main>
+  </div>
+  <script src="../../sdk/icons.js"></script>
+  <script src="../../sdk/kosmora-sdk.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

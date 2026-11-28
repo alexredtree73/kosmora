@@ -1,0 +1,10 @@
+{
+  "id": "posta",
+  "name": "Posta",
+  "type": "agent",
+  "description": "L'agente che smista la posta e prepara le risposte da approvare",
+  "icon": "posta",
+  "version": "0.3.0",
+  "keywords": ["email", "mail", "posta elettronica", "messaggi", "inbox", "casella"],
+  "permissions": ["agents"]
+}
