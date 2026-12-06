@@ -1,0 +1,27 @@
+name: Verifica ISO
+
+# Apre una ISO già costruita e controlla che il menu di avvio punti a file esistenti.
+on:
+  workflow_dispatch:
+    inputs:
+      run_id:
+        description: "Numero dell'esecuzione di 'Build Kosmora' che ha prodotto la ISO"
+        required: true
+
+permissions:
+  actions: read
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: kosmora-iso
+          run-id: ${{ inputs.run_id }}
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: out
+      - name: Controlla il menu di avvio
+        run: bash scripts/check-iso.sh out/*.iso
