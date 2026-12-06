@@ -43,7 +43,7 @@ jobs:
           df -h /
 
       - name: Build ISO
-        run: ./build.sh
+        run: bash ./build.sh   # bash esplicito: funziona anche se il permesso di esecuzione si perde (es. caricando da Windows)
 
       - uses: actions/upload-artifact@v4
         with:
