@@ -1,14 +1,44 @@
 #!/bin/bash
 # Sessione Kosmora: il compositor Wayland "cage" mostra solo la Kosmora Shell, a schermo intero.
-# Se la shell si chiude in modo anomalo, si riavvia; "Esci" (uscita pulita) termina la sessione.
+# Se la shell si chiude in modo anomalo si riavvia, ma al massimo 5 volte di fila:
+# poi la sessione termina e si torna alla schermata di accesso (dove si può scegliere Xfce).
+# Diagnostica: ~/.local/state/kosmora/session.log
+
+LOG_DIR="${XDG_STATE_HOME:-$HOME/.local/state}/kosmora"
+mkdir -p "$LOG_DIR"
+LOG="$LOG_DIR/session.log"
+[ -f "$LOG" ] && mv -f "$LOG" "$LOG.prev"
+exec >>"$LOG" 2>&1
+echo "== Sessione Kosmora avviata: $(date)"
+
 export XDG_CURRENT_DESKTOP=Kosmora
 export XDG_SESSION_DESKTOP=kosmora
+export XDG_SESSION_TYPE=wayland
 export GDK_BACKEND=wayland
 export QT_QPA_PLATFORM=wayland
 export MOZ_ENABLE_WAYLAND=1
+# Il cursore hardware sparisce in molte macchine virtuali e con alcuni driver: usiamo quello software.
+export WLR_NO_HARDWARE_CURSORS=1
+
+# Macchina virtuale o nessuna accelerazione 3D: disegno tutto via software.
+virt=$(systemd-detect-virt 2>/dev/null || echo none)
+if [ "$virt" != "none" ] || ! ls /dev/dri/renderD* >/dev/null 2>&1; then
+	echo "Grafica software (virt=$virt)"
+	export WLR_RENDERER=pixman
+	export WLR_RENDERER_ALLOW_SOFTWARE=1
+	export LIBGL_ALWAYS_SOFTWARE=1
+	export GSK_RENDERER=cairo
+	export WEBKIT_DISABLE_DMABUF_RENDERER=1
+	export WEBKIT_DISABLE_COMPOSITING_MODE=1
+fi
 
 exec cage -d -s -- bash -c '
+	# Le cose che in Xfce partono da /etc/xdg/autostart (installer, prima configurazione, assistente).
+	/usr/local/bin/kosmora-session &
+	fails=0
 	until /usr/local/bin/kosmora-shell; do
-		echo "Kosmora Shell terminata in modo anomalo, riavvio..." >&2
-		sleep 1
+		fails=$((fails + 1))
+		echo "Kosmora Shell terminata in modo anomalo ($fails), riavvio..."
+		[ "$fails" -ge 5 ] && { echo "Troppi errori: chiudo la sessione."; exit 1; }
+		sleep 2
 	done'
