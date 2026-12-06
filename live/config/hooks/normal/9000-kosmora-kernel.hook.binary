@@ -1,0 +1,12 @@
+#!/bin/sh
+# Eseguito nella cartella della ISO, subito prima che venga creata.
+# live-build salva kernel e initrd con la versione nel nome (es. vmlinuz-6.12.118+deb13-amd64):
+# il menu di avvio di Kosmora usa nomi fissi, quindi ne creiamo una copia con quei nomi.
+set -e
+cd live
+k=$(ls vmlinuz-* 2>/dev/null | sort -V | tail -n1)
+i=$(ls initrd.img-* 2>/dev/null | sort -V | tail -n1)
+[ -n "$k" ] && [ -n "$i" ] || { echo "[kosmora] kernel o initrd non trovati in live/" >&2; exit 1; }
+cp -f "$k" vmlinuz
+cp -f "$i" initrd.img
+echo "[kosmora] Menu di avvio: live/vmlinuz <- $k, live/initrd.img <- $i"

@@ -45,6 +45,9 @@ jobs:
       - name: Build ISO
         run: bash ./build.sh   # bash esplicito: funziona anche se il permesso di esecuzione si perde (es. caricando da Windows)
 
+      - name: Verifica il menu di avvio della ISO
+        run: bash scripts/check-iso.sh out/*.iso
+
       - uses: actions/upload-artifact@v4
         with:
           name: kosmora-iso

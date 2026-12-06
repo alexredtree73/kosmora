@@ -36,7 +36,7 @@ for bl in grub-pc grub-efi; do
 	fi
 done
 
-chmod +x auto/* config/hooks/normal/*.hook.chroot \
+chmod +x auto/* config/hooks/normal/*.hook.* \
 	config/includes.chroot_after_packages/usr/local/bin/*
 
 echo "==> Build della ISO (ci vuole un po': 20-60 minuti)"
